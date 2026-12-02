@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>环境监测站 · STM32</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="station">
+    <header class="masthead">
+      <p class="wordmark"><span class="brand-mark" aria-hidden="true"></span> ENV / STATION</p>
+      <span class="device">STM32 · DHT11</span>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">环境监测站</h1>
+        <p>开发板温湿度监测</p>
+      </div>
+      <span class="pill" id="status" role="status" data-state="waiting">等待数据</span>
+    </section>
+    <section class="metrics" aria-label="最新有效读数">
+      <article class="panel metric temp">
+        <h2>环境温度</h2>
+        <div class="measurement"><span id="temperature">—</span><small>°C</small></div>
+        <p class="range" id="temp-range">等待有效样本</p>
+      </article>
+      <article class="panel metric hum">
+        <h2>相对湿度</h2>
+        <div class="measurement"><span id="humidity">—</span><small>%RH</small></div>
+        <p class="range" id="hum-range">等待有效样本</p>
+      </article>
+    </section>
+    <section class="panel trend" aria-labelledby="trend-title">
+      <div class="panel-title"><h2 id="trend-title">环境趋势</h2><span id="sample-count" class="mono">0 / 180 样本</span></div>
+      <div class="legend"><span class="temp">温度 °C</span><span class="hum">湿度 %RH</span></div>
+      <div class="plot" id="plot">
+        <canvas id="chart" role="img" aria-label="温度和湿度历史趋势"></canvas>
+        <p id="empty-chart">收到有效样本后显示趋势</p>
+      </div>
+      <div class="axis" aria-hidden="true"><span id="start-time">—</span><span>独立量程</span><span id="end-time">—</span></div>
+    </section>
+    <section class="panel device-panel" aria-labelledby="device-title">
+      <div class="panel-title"><h2 id="device-title">设备与校时</h2><span id="port" class="mono">—</span></div>
+      <dl>
+        <div><dt>最近有效数据</dt><dd id="received">—</dd></div>
+        <div><dt>有效数据时效</dt><dd id="age">—</dd></div>
+        <div><dt>最近采集序号</dt><dd id="sequence">—</dd></div>
+        <div><dt>传感器状态</dt><dd id="sensor">等待数据</dd></div>
+      </dl>
+      <button id="sync" type="button" disabled>用电脑时间校准开发板</button>
+      <p id="sync-feedback" class="sync-feedback" role="status">连接开发板后可校时。</p>
+    </section>
+  </main>
+</body>
+</html>
